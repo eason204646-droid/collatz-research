@@ -17,6 +17,8 @@ $$
 
 ## 阶段结果
 
+[首次落点有多集中](notes/landing.md) 对任意起点上限 $X\ge Z$，首次进入 $[1,Z]$ 落在指定的 $a$ 个数上或永不到达的比例为 $O_\epsilon((a/Z)^{1-\epsilon}+Z^{-\eta})$。首次落点的 Shannon 熵与 $\ln Z$ 只差有界量。这里 $\eta$ 同下，$0<\epsilon<1$ 可任取。
+
 [有向穿越与低谷概率](notes/flux.md) 把区间估计推广到任意起点上限。研究稿给出
 $$
 \#\{1\le n\le X:\min_{j\ge0}T^j(n)>Z\}
