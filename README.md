@@ -13,11 +13,25 @@ $$
 若猜想为假，所有不达 1 的起点有最小元 $m$，从 $m$ 出发绝不低于 $m$。
 若轨道有重复就得到非平凡循环，否则轨道趋向无穷，因为每个有限区间只可能被造访有限次。
 
-研究中把有限验证、文献结论、条件推论和无条件证明分开。[文献与基线](notes/baseline.md)
+## 研究交接
+
+截至 2026-12-13，已完成第 1 至 9 阶段。最近的数学提交是 `a65b6d5`。项目推导尚未独立审稿或完整形式化验证。长期研究规则见 [AGENTS.md](AGENTS.md)。
+
+**当前缺口。** 首次进入某区间的落点与一生中曾经到达的目标不同。轨道可以先降到更小值，再沿同一条路径升高。令 $Z\to\infty$ 会漏掉有固定最小值的反例，取 $Z=1$ 时低谷界又只给出常数上界。提高衰减指数本身无法排除这个可能。
+
+**下一步。** 先对规范高度至多 1 的循环做短块拼接与逐起点枚举的交叉核验，具体步骤见下文。即使排除了这类循环，仍须处理其他循环和逃逸轨道。
+
+**密度路线。** 第 1 阶段的[文献与证明标准](notes/baseline.md)给出了条件归约。若核实每个与 6 互素的正整数目标都有正下自然密度的前驱集合，那么证明到达 1 的起点有上自然密度 1 就足够了。任何反例去掉偶因子再执行一次奇数步都会到达这样的目标，它的所有前驱也将是反例。这里仍缺密度 1。
+
+| 问题 | 研究笔记 |
+|---|---|
+| 循环与有限轨道段 | 第 2、5 阶段 [高度编码](notes/height.md) → [返回计数](notes/returns.md) |
+| 逃逸轨道 | 第 3、4 阶段 [高位数字](notes/digits.md) → [慢增长情形](notes/slow-escape.md) |
+| 区间下降与首次落点 | 第 6 至 9 阶段 [显式界](notes/effective.md) → [四阶矩](notes/primitive.md) → [有向穿越](notes/flux.md) → [首次落点](notes/landing.md) |
 
 ## 阶段结果
 
-[首次落点有多集中](notes/landing.md) 对任意起点上限 $X\ge Z$，首次进入 $[1,Z]$ 落在指定的 $a$ 个数上或永不到达的比例为 $O_\epsilon((a/Z)^{1-\epsilon}+Z^{-\eta})$。首次落点的 Shannon 熵与 $\ln Z$ 只差有界量。这里 $\eta$ 同下，$0<\epsilon<1$ 可任取。
+[首次落点有多集中](notes/landing.md) 从 $[1,X]$ 均匀取样，$X\ge Z\ge2$，首次进入 $[1,Z]$ 落在指定的 $a$ 个数上或永不到达的概率为 $O_\epsilon((a/Z)^{1-\epsilon}+Z^{-\eta})$。首次落点的 Shannon 熵与 $\ln Z$ 只差有界量。这里 $\eta$ 同下，$0<\epsilon<1$ 可任取。
 
 [有向穿越与低谷概率](notes/flux.md) 把区间估计推广到任意起点上限。研究稿给出
 $$
@@ -33,10 +47,37 @@ $$
 
 [奇数轨道的高度分布与二进制编码](notes/height.md) 给出一条针对每个非平凡循环的必要条件，也适用于部分没有下降的有限轨道段。文中单列了对近期预印本的依赖。
 
-[固定返回次数的窗口](notes/returns.md) 给出不依赖外部对数界的有限加强。非平凡循环若最短一周有 $n\le 2^{20000}$ 个奇数，其中超过五分之一必须大于最小值的两倍。若 $n\ge 2^{34}$，在这同一范围内比例还要超过四分之一。
+[固定返回次数的窗口](notes/returns.md) 给出不依赖外部对数界的有限加强。非平凡循环若最短一周有 $n\le 2^{20000}$ 个奇数，其中超过五分之一必须大于最小值的两倍。若 $n\ge 2^{34}$，在这同一范围内比例还要超过四分之一。这些是必要条件，尚未排除相应周期。
 
-[单条轨道的高位数字](notes/digits.md) 在三种时钟下推导多项式频率的指数和估计及高位数字计数的中心极限定理。两族相反方向的轨道提供对照。用 `python -m collatz.digits` 重放数字实验。
+[单条轨道的高位数字](notes/digits.md) 在三种时钟下推导多项式频率的指数和估计及高位数字计数的中心极限定理。[两族增减方向相反的轨道](collatz/digits.py)提供对照。仍要检查高位分布能否约束实际低位奇偶。用 `python -m collatz.digits` 重放数字实验。
 
 [慢增长轨道中的完整数字串](notes/slow-escape.md) 用分层处理低谷的办法，把高位估计推广到多种进制的完整整数，得到对假想逃逸轨道的限制。
 
-用 Python 3.11 或更高版本在仓库根目录执行 `python -m collatz.replay` 重放整数证书，`python -m unittest discover -v` 运行测试。
+## 下一步建议（尚未完成）
+
+优先尝试把**规范高度至多 1 的循环**的渐近计数改成可复核的有限排除证书。先看[窄循环的分块与四阶矩，第 2 至 5 节](https://rstation.ai/problems/collatz/papers/145)和[有限周期排除，第 2 至 5 节](https://rstation.ai/problems/collatz/papers/151)。两种短块来自已有工作。核对其版本、外部验证假设和已覆盖范围，再比较新结果。
+
+1. 设一周有 $u$ 个奇数 $x_i$，令 $v_i=v_2(3x_i+1)$、$p_j=\sum_{i<j}v_i$、$\lambda=p_u/u$。在 $p_j-j\lambda$ 最大处旋转起点，重新从 $p_0=0$ 计数。令 $d_j=\lfloor j\lambda\rfloor-p_j$。本方向研究 $d_j\in\{0,1\}$，它与 `notes/height.md` 按最小值划分的高度不同。
+2. 令 $a_j=\lfloor(j+1)\lambda\rfloor-\lfloor j\lambda\rfloor$、$s_j=2^{1-d_j}x_j$。核对 $2^{a_j}s_{j+1}=3s_j+2^{1-d_j}$。在 $3/2<\lambda<2$ 时，$a_j$ 中的 1 不相邻。按单个 2 和相邻的 $(1,2)$ 分块，只在完整块的边界把 $s_j$ 当作合并步起点。相应奇偶字为 `01, 10` 和 `011, 101, 110`，仿射分子分别为 $(2,1)$ 和 $(10,7,5)$。
+3. **先做短块实验。** 用 [collatz/windows.py](collatz/windows.py) 的 `affine` 和 `address` 对短块拼接计数，与直接逐个起点运行 $T$ 独立比对。检查相位取整端点、跨周期切口、余数区间回绕和重复计数。用 [collatz/bounds.py](collatz/bounds.py) 的 `alpha_bounds` 与 Farey 邻分数控制斜率，避免浮点取整。
+4. 再对给定相位区间求可行起点数的严格上界，与假想循环必须贡献的互异起点数比较。尝试直接枚举或界定四阶矩中非零的整数差，替代非有效的分离步骤。只有证明所有相关斜率和边界都被覆盖，才能宣称排除整个周期区间。
+
+若这条路线受阻，可独立审查第 7 至 9 阶段的依赖链。重点检查四窗口取消形状条件的概率代价、穿越公式中保留总步数的联合混合、首次落点估计中误差对起点尺度和落点集合的一致性。另一条方向是从[穿越公式](notes/flux.md)第 8 节的有限守恒式入手，找能控制先降后升的估计。固定阈值再增加三进制位数时，不能直接套用该文式 (6)。
+
+## 复核方法与记录
+
+在仓库根目录使用 Python 3.11 或更高版本。常规检查只需标准库。
+
+~~~powershell
+python -O -m unittest discover -v
+python -m collatz.replay
+python -m collatz.primitive
+~~~
+
+第 9 阶段复核时，31 项测试、整数证书重放与原生程序重新计算均通过。`replay` 包含 $3^{14}$ 以内的下降验证及若干整数证书。`primitive` 默认读取 `results/primitive.txt`。要从头复算三进制变换，在配置好 MSVC 的开发者 PowerShell 中执行下列命令，内存峰值约 610 MiB。其他编译器见[四阶矩笔记第 6 节](notes/primitive.md)。
+
+~~~powershell
+New-Item -ItemType Directory -Path build -Force | Out-Null
+cl.exe /nologo /O2 /EHsc /std:c++17 /utf-8 native\primitive.cpp /Fo:build\primitive.obj /Fe:build\primitive.exe
+python -m collatz.primitive --native build\primitive.exe
+~~~
