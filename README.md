@@ -21,4 +21,6 @@ $$
 
 [单条轨道的高位数字](notes/digits.md) 在三种时钟下推导多项式频率的指数和估计及高位数字计数的中心极限定理。两族相反方向的轨道提供对照。用 `python -m collatz.digits` 重放数字实验。
 
+[慢增长轨道中的完整数字串](notes/slow-escape.md) 用分层处理低谷的办法，把高位估计推广到多种进制的完整整数，得到对假想逃逸轨道的限制。
+
 用 Python 3.11 或更高版本在仓库根目录执行 `python -m collatz.replay` 重放整数证书，`python -m unittest discover -v` 运行测试。
