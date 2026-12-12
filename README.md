@@ -19,4 +19,6 @@ $$
 
 [奇数轨道的高度分布与二进制编码](notes/height.md) 给出一条针对每个非平凡循环的必要条件，也适用于部分没有下降的有限轨道段。文中单列了对近期预印本的依赖。
 
+[单条轨道的高位数字](notes/digits.md) 在三种时钟下推导多项式频率的指数和估计及高位数字计数的中心极限定理。两族相反方向的轨道提供对照。用 `python -m collatz.digits` 重放数字实验。
+
 用 Python 3.11 或更高版本在仓库根目录执行 `python -m collatz.replay` 重放整数证书，`python -m unittest discover -v` 运行测试。
