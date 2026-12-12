@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.hypothesis/
+.venv/
+.local/
+scratch/
+build/
+*.pyc
+*.exe
+*.obj
+*.pdb
