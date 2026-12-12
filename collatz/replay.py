@@ -6,6 +6,7 @@ from .bounds import (
     verify_asymptotic,
 )
 from .returns import direct_proof, large_proof
+from .windows import check_constants
 
 
 def main():
@@ -28,6 +29,8 @@ def main():
     print(f"返回窗口校验通过，逐段计算 {len(direct)} 段，对数上界 {large} 段。")
     print(f"q = 25 时加权和至多 {row.cap//5:,}，若高项至多 1/5 则 n ≤ {row.cap:,}。")
     print("有限加强的 1/5、1/4 及 n ≤ 2^20000 的分母证书通过。")
+    check_constants()
+    print("移动窗口的有理幂比较与参数余量检查通过。")
     print("外部对数线性形式定理、纸面证明和原猜想不属于上述程序的验证范围。")
 
 
