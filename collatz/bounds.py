@@ -70,11 +70,16 @@ class Bracket:
 
     def valid(self, lo: F, hi: F, first: int, max_den: int) -> bool:
         """Verify this bracket excludes ALL denominators through max_den."""
+        return self.excludes(lo, hi, F(3, 2 * 3**first), max_den)
+
+    def excludes(self, lo: F, hi: F, radius: F, max_den: int) -> bool:
+        """Check that (alpha,alpha+radius) lies between Farey neighbors."""
         return (
-            self.b > 0 and self.d > 0 and self.c * self.b - self.a * self.d == 1
+            radius > 0 and self.b > 0 and self.d > 0
+            and self.c * self.b - self.a * self.d == 1
             and self.a * lo.denominator < self.b * lo.numerator
-            and 2 * 3**first * (self.c * hi.denominator - self.d * hi.numerator)
-            > 3 * self.d * hi.denominator
+            and radius.denominator * (self.c * hi.denominator - self.d * hi.numerator)
+            > radius.numerator * self.d * hi.denominator
             and self.b + self.d > max_den
         )
 

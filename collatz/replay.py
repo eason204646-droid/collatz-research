@@ -5,6 +5,7 @@ from .bounds import (
     WEAK, STRONG, require, check_small, make_bands, verify_bands, verify_tail,
     verify_asymptotic,
 )
+from .returns import direct_proof, large_proof
 
 
 def main():
@@ -21,6 +22,12 @@ def main():
     verify_tail(STRONG, F("5.055"), 1, 26000)
     verify_asymptotic(F(1, 5), F("0.14643"), F(3))
     print("两个无限尾部及渐近常数的不等式通过。")
+    direct = direct_proof()
+    large = large_proof()
+    row, = [item for item in direct if item.q == 25]
+    print(f"返回窗口校验通过，逐段计算 {len(direct)} 段，对数上界 {large} 段。")
+    print(f"q = 25 时加权和至多 {row.cap//5:,}，若高项至多 1/5 则 n ≤ {row.cap:,}。")
+    print("有限加强的 1/5、1/4 及 n ≤ 2^20000 的分母证书通过。")
     print("外部对数线性形式定理、纸面证明和原猜想不属于上述程序的验证范围。")
 
 
