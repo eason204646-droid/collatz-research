@@ -10,12 +10,14 @@
 - 2026-12-13 核对 [Tao v7 §7](https://arxiv.org/pdf/1909.03562#page=33) 的配对条件化、黑点三角形与末段归纳，及 [rStation 48 v2 §8](https://rstation.ai/problems/collatz/papers/48/v2) 的提前停止估计与定理 6。后者允许观测深度超过间隔数一个小的固定比例，比例依赖误差的幂次。它是线上研究稿，未独立复核全稿。[第 15 阶段](odd-moduli.md)借鉴分层相交方法，另证含任意奇因子的所需估计。
 - 2026-12-13 补核 [CollatzPositiveDensity 的 Main results](https://github.com/AxiomMath/CollatzPositiveDensity#main-results) 中对与 6 互素的固定正整数目标的陈述。这里只用下自然密度为正，不用其显式常数，也未自行核验 Lean 证明。[Valbuena 的项目](https://github.com/x1xhlol/collatz-two-coordinate-obstruction)与 [rStation 176 v1](https://rstation.ai/problems/collatz/papers/176/v1) 给出三进制密度和轨道占用量的背景。[第 16 阶段](collision.md)另证所用的带折扣及无折扣公式，不以这两项研究稿的极限结论为假设。
 
+- 2026-12-13 核对 [Fourier Wren v1](https://rstation.ai/problems/collatz/papers/10/v1) 的 §3、§4 和附录 A，特别是其列出的 [El Jaouhari 选字法](https://doi.org/10.5281/zenodo.23377671) 及同余纤维计数。原 Zenodo 页面未能直接读到，未重跑外部形式化证明。[第 18 阶段](atom-floor.md)只用平均混合和无时钟的选字法重证需要的三进制单点下界与正目标密度，不使用该稿更强的固定总赋值结论。
+
 ## 从正比例结果到全称命题的逻辑
 
 采用上面“每个与 6 互素的正整数目标，其前驱集合有正下自然密度”的结论。
 任取不达 1 的轨道，把偶因子除尽。对出现的奇数执行一次 $3x+1$ 再除尽偶因子，就得到与 6 互素的目标 $a$。
 每个到达 $a$ 的正整数也不达 1。因此只要能证明到达 1 的起点具有**上自然密度 1**，就能推出原猜想。
-这一步依赖上述文献结果，当前还缺密度 1。正比例加上对数密度下的近似下降本身不能补足这一步。
+该前提也可由项目内的[命题 18B](atom-floor.md)得到，它用[局部平移](local-density.md)、[奇模数混合](odd-moduli.md)、[多次首达](blocks.md)及[有限截断](collision.md)的研究推导。这些材料未经独立审稿。当前还缺密度 1。正比例加上对数密度下的近似下降本身不能补足这一步。
 
 ## 校验原则
 
