@@ -6,6 +6,7 @@
 - [Axiom 的说明](https://axiommath.ai/research/collatz-the-long-way-home/) 和[形式化项目](https://github.com/AxiomMath/CollatzPositiveDensity) 介绍了 Mazur 的正比例收敛结果及后续定量加强，包括到达指定的与 6 互素目标的正下密度结论。本项目没有重跑该项目的 Lean 校验。
 - [Bařina 的验证项目](https://pcbarina.fit.vutbr.cz/) 报告已覆盖 $n<2^{71}$。[Göransson 的后续项目](https://collatz.talonsystems.no/) 于 2026-12-08 报告将范围延伸至 $2^{73}$，采用 [Angeltveit 的算法](https://arxiv.org/abs/2602.10466)。引用这些界时明确作为外部假设。
 - [Hercher](https://arxiv.org/abs/2201.00406) 研究循环中局部极小值的个数。它与循环长度、奇数步数是三个量。即使能完全排除非平凡循环，也需要单独处理逃逸轨道。
+- 2026-12-13 补核 rStation 的两份窄循环稿件。[145 v1](https://rstation.ai/problems/collatz/papers/145) 定理 1–3 的起点计数、斜率和稀疏偏差界未给出生效门槛；[151 v2](https://rstation.ai/problems/collatz/papers/151) 定理 1 在 $2^{71}$ 验证前提下排除规范高度至多 1 且奇数步数小于 $4\,783\,703\,954\,143\,114$ 的非平凡循环。未重跑其大型枚举。[第 10 阶段](narrow.md)重证需要的局部性质，另算有限范围。
 
 ## 从正比例结果到全称命题的逻辑
 
