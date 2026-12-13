@@ -1,4 +1,5 @@
 import unittest
+from collections import Counter
 from fractions import Fraction as F
 from itertools import product
 
@@ -40,6 +41,55 @@ def reversed_entrances(z, steps):
 
 
 class EntranceTests(unittest.TestCase):
+    def test_two_entrances_with_lifted_residue_and_clocks(self):
+        for high, low in ((16, 8), (25, 9), (42, 11)):
+            old_steps, new_steps, modulus = 7, 6, 9
+            expected, actual = Counter(), Counter()
+            for x, t, y in forward_entrances(high, old_steps):
+                v = y
+                for s in range(1, new_steps + 1):
+                    v = (3*v + 1)//2 if v % 2 else v//2
+                    if v <= low:
+                        expected[t, y % modulus, s, v] += F(1, x)
+                        break
+
+            sources = {}
+            for x, t, y in reversed_entrances(high, old_steps):
+                sources.setdefault(y, Counter())[t] += F(1, x)
+            for s in range(1, new_steps + 1):
+                scale = 1 << s
+                for word in product((0, 1), repeat=s):
+                    power, offset = 1, 0
+                    for i, bit in enumerate(word):
+                        if bit:
+                            power *= 3
+                            offset = 3*offset + (1 << i)
+                    lifted = power * modulus
+                    inverse = pow(scale, -1, lifted)
+                    for r in range(modulus):
+                        residue = inverse*(offset + power*r) % lifted
+                        for v in range(low//2 + 1, low + 1):
+                            if v % lifted != residue:
+                                continue
+                            # Undo the middle segment, enforcing first entrance.
+                            y = v
+                            for bit in reversed(word):
+                                if bit:
+                                    predecessor, remainder = divmod(2*y - 1, 3)
+                                    if remainder or predecessor % 2 != 1:
+                                        break
+                                else:
+                                    predecessor = 2*y
+                                if predecessor <= low:
+                                    break
+                                y = predecessor
+                            else:
+                                self.assertEqual(y % modulus, r)
+                                for t, weight in sources.get(y, {}).items():
+                                    actual[t, r, s, v] += weight
+            self.assertTrue(expected)
+            self.assertEqual(actual, expected, (high, low))
+
     def test_reverse_prefix_and_residue(self):
         for z in (1, 2, 3, 4, 5, 8, 9, 16, 25, 42):
             with self.subTest(z=z):
