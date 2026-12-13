@@ -29,6 +29,32 @@ def exact_parts(weights: Mapping[int, F], h: F) -> tuple[F, F, F]:
     return gain, loss, sum(first, F(0))
 
 
+def signed_frontier(bits: int, steps: int, valuation_cap: int) -> dict[int, F]:
+    """Push b^(D) restricted to odd targets below 2**bits; retain both signs."""
+    if bits < 2 or steps < 0 or valuation_cap < 1:
+        raise ValueError("expected bits >= 2, steps >= 0 and valuation_cap >= 1")
+    weights = defaultdict(F)
+    for x in range(1, 1 << bits, 2):
+        mass = F(-1, x)
+        for e in range(1, valuation_cap+1):
+            z, remainder = divmod((x << e)-1, 3)
+            if not remainder:
+                mass += F(1, z)
+        y = x
+        for _ in range(steps):
+            if y == 1:
+                break
+            y = odd_image(y)
+        weights[y] += mass
+    return dict(weights)
+
+
+def unresolved_mass(bits: int, steps: int, valuation_cap: int) -> F:
+    """Finite W^(D) in notes/first-hit-target.md, after merging equal images."""
+    weights = signed_frontier(bits, steps, valuation_cap)
+    return sum((w for y, w in weights.items() if y != 1 and w > 0), F(0))
+
+
 @dataclass(frozen=True)
 class Bounds:
     lo: int
