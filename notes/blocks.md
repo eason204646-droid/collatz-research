@@ -71,7 +71,7 @@ $$
 
 ## 3. 一次首达的可迭代形式
 
-本节记上、下阈值为 $Y,z$，$d=\log_2(Y/z)$，$d_*\le d\le c\log_2Y$。令 $I\subset(Y/2,2Y]$ 为任意区间，$N=|I|$ 指实长度。输入是 $\Lambda(I;p,r)$，$p\le 2^{2\kappa d}$ 为奇数。令 $1\le m\le\kappa d$，$k=\lfloor m/2\rfloor$。取常数 $b$ 满足 $1/\mu<b<1/c$，$J=\lfloor bd\rfloor$。对每个长度 $t\le J$ 的字定义
+本节记上、下阈值为 $Y,z$，$d=\log_2(Y/z)$，$d_*\le d\le c\log_2Y$。令 $I\subset(Y/2,2Y]$ 为任意区间，$N=|I|$ 指实长度。输入是 $\Lambda(I;p,r)$，$p\le 2^{2\kappa d}$ 为奇数。令 $2\le m\le\kappa d$，$k=\lfloor m/2\rfloor$。取常数 $b$ 满足 $1/\mu<b<1/c$，$J=\lfloor bd\rfloor$。对每个长度 $t\le J$ 的字定义
 $$
  I(w)=\{x\in I:g_i x>z\ (0\le i<t),\quad g_t x\le z\},\qquad
  g_i=3^{a(i)}/2^i,

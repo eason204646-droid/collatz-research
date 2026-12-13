@@ -8,6 +8,7 @@
 - [Hercher](https://arxiv.org/abs/2201.00406) 研究循环中局部极小值的个数。它与循环长度、奇数步数是三个量。即使能完全排除非平凡循环，也需要单独处理逃逸轨道。
 - 2026-12-13 补核 rStation 的两份窄循环稿件。[145 v1](https://rstation.ai/problems/collatz/papers/145) 定理 1–3 的起点计数、斜率和稀疏偏差界未给出生效门槛；[151 v2](https://rstation.ai/problems/collatz/papers/151) 定理 1 在 $2^{71}$ 验证前提下排除规范高度至多 1 且奇数步数小于 $4\,783\,703\,954\,143\,114$ 的非平凡循环。未重跑其大型枚举。[第 10 阶段](narrow.md)重证需要的局部性质，另算有限范围。
 - 2026-12-13 核对 [Tao v7 §7](https://arxiv.org/pdf/1909.03562#page=33) 的配对条件化、黑点三角形与末段归纳，及 [rStation 48 v2 §8](https://rstation.ai/problems/collatz/papers/48/v2) 的提前停止估计与定理 6。后者允许观测深度超过间隔数一个小的固定比例，比例依赖误差的幂次。它是线上研究稿，未独立复核全稿。[第 15 阶段](odd-moduli.md)借鉴分层相交方法，另证含任意奇因子的所需估计。
+- 2026-12-13 补核 [CollatzPositiveDensity 的 Main results](https://github.com/AxiomMath/CollatzPositiveDensity#main-results) 中对与 6 互素的固定正整数目标的陈述。这里只用下自然密度为正，不用其显式常数，也未自行核验 Lean 证明。[Valbuena 的项目](https://github.com/x1xhlol/collatz-two-coordinate-obstruction)与 [rStation 176 v1](https://rstation.ai/problems/collatz/papers/176/v1) 给出三进制密度和轨道占用量的背景。[第 16 阶段](collision.md)另证所用的带折扣及无折扣公式，不以这两项研究稿的极限结论为假设。
 
 ## 从正比例结果到全称命题的逻辑
 
