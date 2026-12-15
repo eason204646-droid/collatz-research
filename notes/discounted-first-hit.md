@@ -140,13 +140,25 @@ K_J=\lim_{X\to\infty}
 \frac{h_J(x)-1}{x}. \tag{21.9}
 $$
 
-固定 $J$ 时 $h_J-1$ 是模 $3^J$ 的零均值周期函数，故这个按自然顺序的条件收敛极限存在。有限通量给出
+固定 $J$ 时 $h_J-1$ 是模 $3^J$ 的零均值周期函数，故这个按自然顺序的条件收敛极限存在。若另行证明固定深度通量引理
+
+$$
+\Phi_j(X):=
+\sum_{\substack{x\in\mathcal O\\Tx\le X}}
+\left(\frac{h_j(x)}x-\frac{3h_{j-1}(x)}{3x+1}\right)
+\longrightarrow c
+\quad(j\text{ 固定}), \tag{21.10a}
+$$
+
+则先固定 $J$、令 $X\to\infty$，再对 $j=1,\ldots,J$ 求和，才得到
 
 $$
 \boxed{
 Jc=K_J+\sum_{j=0}^{J-1}Q_j.
 } \tag{21.10}
 $$
+
+现有 flux.md §8 写出了对应的有限代数恒等式，但没有在该处完整证明 (21.10a)；固定高度后令 $j\to\infty$ 也不能代替它。故 (21.10a) 应视为本阶段的独立待补引理，而不是已自动包含在 (21.10) 中。
 
 由于 $Q_j\to Q$，Cesàro 平均后得到
 
