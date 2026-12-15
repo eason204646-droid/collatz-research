@@ -13,6 +13,7 @@
 - 2026-12-13 核对 [Fourier Wren v1](https://rstation.ai/problems/collatz/papers/10/v1) 的 §3、§4 和附录 A，特别是其列出的 [El Jaouhari 选字法](https://doi.org/10.5281/zenodo.23377671) 及同余纤维计数。原 Zenodo 页面未能直接读到，未重跑外部形式化证明。[第 18 阶段](atom-floor.md)只用平均混合和无时钟的选字法重证需要的三进制单点下界与正目标密度，不使用该稿更强的固定总赋值结论。
 
 - 2026-12-14 核对 Rahil Banthia 的 2026-12-12 稿 [Fourier cancellation and entropy in the Collatz inverse tree，§3](https://github.com/anotb/collatz-density/blob/main/additive-routing/collatz-routing.tex#L218-L231)。[第 19 阶段](record-bound.md)的数值版只引用其带时钟的本原频率估计，要求深度至少 1158、频率分子不被 3 整除、总时钟权重模长不超过 1。核对了公式和适用条件，未重证该估计，也未运行文末列出的 Lean 校验。§5 的碰撞与频段论证已按本项目使用的全长度和另行推导。所读 TeX 文件 SHA-256 为 `F814B53F47DA257B58DD721C467C2AD18D1AF967BFB4425BD9FFB300C5FCC3F2`。若只用[项目内的定性估计](odd-moduli.md#2-配对与三角形)，仍有第 19 阶段的密度分解，但不能照搬数值常数。
+- 2026-12-15 核对第 29 阶段使用的两个外部输入：[Lagarias, *Ternary Expansions of Powers of 2*, v4, Lemma 2.2(1)](https://arxiv.org/pdf/math/0512006v4#page=10) 给出对所有整数 $q\ge1,p$ 的 $|\log_3 2-p/q|\ge1/(1200q^{14.3})$；[Bilu, *The Many Faces of the Subspace Theorem*, §2.2, Theorem 2.3](https://arxiv.org/pdf/0907.2098#page=4) 给出所用的有理数域有限维形式。项目内的[周期复杂度引理](record-prefix-structure.md)把它们用于固定段数的式 (15) 候选，起效门槛非有效；这两项外部定理未在项目中重新证明。
 
 ## 从正比例结果到全称命题的逻辑
 
