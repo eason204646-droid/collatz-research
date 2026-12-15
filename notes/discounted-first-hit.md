@@ -158,7 +158,50 @@ Jc=K_J+\sum_{j=0}^{J-1}Q_j.
 } \tag{21.10}
 $$
 
-现有 flux.md §8 写出了对应的有限代数恒等式，但没有在该处完整证明 (21.10a)；固定高度后令 $j\to\infty$ 也不能代替它。故 (21.10a) 应视为本阶段的独立待补引理，而不是已自动包含在 (21.10) 中。
+固定 $j$ 的引理可以由周期性直接证明。置 $q=3^j$、$A=(2X-1)/3$。把递推
+
+$$
+2h_j(y)=h_j(2y)+3\mathbf1_{y\equiv2\ (3)}h_{j-1}((2y-1)/3)
+$$
+
+除以 $2y$，对 $1\le y\le X$ 求和，并把偶原像和奇原像换元，得到精确恒等式
+
+$$
+\Phi_j(X)=
+\sum_{\substack{X<z\le2X\\z\ \mathrm{even}}}\frac{h_j(z)}z
+-
+\sum_{\substack{A<z\le X\\z\ \mathrm{odd}}}\frac{h_j(z)}z. \tag{21.10b}
+$$
+
+在模 $2q$ 上，$h_j(z)$ 在偶数类和奇数类中的总质量都为 $q$。因此任一同奇偶区间 $(a,b]$ 的加权计数与 $(b-a)/2$ 的差至多 $q$。Abel 分部求和给出
+
+$$
+\left|\sum_{\substack{a<z\le b\\z\equiv\varepsilon\ (2)}}\frac{h_j(z)}z-
+\frac12\ln\frac ba\right|
+\le\frac q a. \tag{21.10c}
+$$
+
+把 (21.10c) 用于 (21.10b)，并注意
+
+$$
+\frac12\ln\frac XA
+=\frac12\ln\frac32-rac12\ln\left(1-\frac1{2X}\right),
+$$
+
+得到对 $X\ge2$
+
+$$
+\left|\Phi_j(X)-c-rac12\ln\left(1-\frac1{2X}\right)\right|
+\le q\left(\frac1X+\frac3{2X-1}\right). \tag{21.10d}
+$$
+
+故
+
+$$
+|\Phi_j(X)-c|\le\frac{3q}{X}+\frac1{2(2X-1)}.
+$$
+
+这证明了 (21.10a)，且还给出只要 $q=o(X)$ 就一致趋于 $c$ 的显式范围。
 
 由于 $Q_j\to Q$，Cesàro 平均后得到
 
