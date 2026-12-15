@@ -185,13 +185,13 @@ $$
 
 $$
 \frac12\ln\frac XA
-=\frac12\ln\frac32-rac12\ln\left(1-\frac1{2X}\right),
+=\frac12\ln\frac32-\frac12\ln\left(1-\frac1{2X}\right),
 $$
 
 得到对 $X\ge2$
 
 $$
-\left|\Phi_j(X)-c-rac12\ln\left(1-\frac1{2X}\right)\right|
+\left|\Phi_j(X)-c-\frac12\ln\left(1-\frac1{2X}\right)\right|
 \le q\left(\frac1X+\frac3{2X-1}\right). \tag{21.10d}
 $$
 
