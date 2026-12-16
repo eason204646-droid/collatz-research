@@ -172,6 +172,79 @@ def generated_case(height: int, depth: int) -> dict[str, object]:
     )
 
 
+def crt_family_lift_check(height: int, depth: int) -> dict[str, object]:
+    """Verify the rational bounds used to lift a bounded witness class."""
+    require((height, depth) == (30, 30), "class lift bound is recorded for H=B=30")
+    totals = [pow(3, index).bit_length() - 1 for index in range(height + 1)]
+    constants = [0]
+    for index in range(height):
+        constants.append(3 * constants[-1] + (1 << totals[index]))
+    three_power = 3**height
+    require(
+        all(
+            constants[index] < 8 * 3**index
+            for index in range(height + 1)
+        ),
+        "all normalized affine prefix constants are below 8",
+    )
+    require(
+        all(
+            constants[index] * 3 ** (index - 1) > constants[index - 1] * 3**index
+            for index in range(1, height + 1)
+        ),
+        "normalized affine prefix constants increase",
+    )
+
+    minimum = None
+    minimum_tuple = None
+    checked_slopes = 0
+    for index in range(height + 1):
+        for branch_depth in range(1, depth + 1):
+            for exponent_sum in range(branch_depth, 2 * branch_depth):
+                numerator = 1 << max(exponent_sum - totals[index], 0)
+                denominator = 1 << max(totals[index] - exponent_sum, 0)
+                if index >= branch_depth:
+                    numerator *= 3 ** (index - branch_depth)
+                else:
+                    denominator *= 3 ** (branch_depth - index)
+                if numerator >= denominator:
+                    continue
+
+                checked_slopes += 1
+                gap_numerator = denominator - numerator
+                if (
+                    minimum is None
+                    or gap_numerator * minimum[1] < minimum[0] * denominator
+                ):
+                    minimum = (gap_numerator, denominator)
+                    minimum_tuple = (index, branch_depth, exponent_sum)
+
+    require(minimum is not None, "at least one subunit slope was checked")
+    gap_numerator, gap_denominator = minimum
+    require(
+        (checked_slopes, minimum_tuple, gap_numerator, gap_denominator)
+        == (8432, (0, 12, 19), 7153, 531441),
+        "exact minimum slope gap",
+    )
+    require(
+        (1 << 40) * gap_numerator > 8 * gap_denominator,
+        "every subunit slope has gap greater than 8 at m >= 2^40",
+    )
+    return {
+        "H": height,
+        "B": depth,
+        "normalized_constant_numerator": constants[-1],
+        "normalized_constant_denominator": three_power,
+        "normalized_constant_maximum_index": height,
+        "normalized_constant_below_8": True,
+        "subunit_slope_cases": checked_slopes,
+        "minimum_gap_tuple_j_b_E": list(minimum_tuple),
+        "minimum_gap_numerator": gap_numerator,
+        "minimum_gap_denominator": gap_denominator,
+        "gap_times_2_40_exceeds_8": True,
+    }
+
+
 def main() -> None:
     cases = []
 
@@ -188,12 +261,16 @@ def main() -> None:
         )
     )
 
-    for height in (4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26):
+    for height in range(4, 31, 2):
         cases.append(generated_case(height, height))
-    for depth in (10, 12, 14, 16, 18, 20, 22, 24, 26):
+    for depth in (10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30):
         cases.append(generated_case(8, depth))
 
-    certificate = {"description": "Exact finite inverse-branch checks", "cases": cases}
+    certificate = {
+        "description": "Exact finite inverse-branch checks",
+        "crt_family_lift_check": crt_family_lift_check(30, 30),
+        "cases": cases,
+    }
     output = Path("results/confluence_witnesses.json")
     output.write_text(
         json.dumps(certificate, ensure_ascii=False, indent=2) + "\n",
@@ -207,6 +284,12 @@ def main() -> None:
             "inverse nodes={inverse_nodes}, terminal paths={terminal_paths}, "
             "smaller={sources_below_m}".format(**case)
         )
+    lift = certificate["crt_family_lift_check"]
+    print(
+        "CRT family lift: H={H}, B={B}, subunit slopes={subunit_slope_cases}, "
+        "minimum at (j,b,E)={minimum_gap_tuple_j_b_E}, "
+        "2^40 gap > 8={gap_times_2_40_exceeds_8}".format(**lift)
+    )
     print(f"Wrote exact certificate summary to {output}")
 
 
