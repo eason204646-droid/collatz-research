@@ -105,6 +105,28 @@ def residue_union(steps: int, length: int, words: tuple[tuple[int, ...], ...]) -
 
 
 class DensitySieveTests(unittest.TestCase):
+    def test_long_successes_for_every_phase(self):
+        # The finite sieve can retain a k even when n = floor(log_3 K).
+        # Take K = 3**n and use all left endpoints of the phase partition.
+        for n in range(1, 101):
+            length = (3 ** (n + 1)).bit_length() - 2
+            k = (-2 * pow(3, -1, 1 << length)) % (1 << length)
+            self.assertLess(k, 3**n)
+            self.assertEqual((4 + 6*k) % (2 << length), 0)
+            phases = {Fraction(1)}
+            for i in range(1, n + 1):
+                power = 3**i
+                phase = Fraction(1 << power.bit_length(), power)
+                if 2 * phase < 3:
+                    phases.add(phase)
+            for phase in phases:
+                totals = [(3**i * phase.numerator // phase.denominator).bit_length() - 1
+                          for i in range(n + 1)]
+                word = tuple(v-u for u, v in zip(totals, totals[1:]))
+                success, exponents, _ = successful_prefix(0, 4 + 6*k, word)
+                self.assertTrue(success, (n, phase))
+                self.assertEqual(exponents, word)
+
     def test_phase_words_against_all_binary_word_intervals(self):
         for steps in range(9):
             with self.subTest(steps=steps):

@@ -1,6 +1,6 @@
 # 已知结果与证明标准
 
-核对日期为 2026-12-12。下面是研究起点，未将任何外部计算算成本项目的验证量。
+初次核对日期为 2026-12-12，后续补核日期随条目列出。下面是研究起点，未将任何外部计算算成本项目的验证量。
 
 - [Tao 的论文](https://arxiv.org/abs/1909.03562) 证明，对任意趋向无穷的函数 $f$，几乎所有起点 $n$ 的轨道最小值不超过 $f(n)$，此处用对数密度。不能代入常数 1。
 - [Axiom 的说明](https://axiommath.ai/research/collatz-the-long-way-home/) 和[形式化项目](https://github.com/AxiomMath/CollatzPositiveDensity) 介绍了 Mazur 的正比例收敛结果及后续定量加强，包括到达指定的与 6 互素目标的正下密度结论。本项目没有重跑该项目的 Lean 校验。
@@ -14,6 +14,14 @@
 
 - 2026-12-14 核对 Rahil Banthia 的 2026-12-12 稿 [Fourier cancellation and entropy in the Collatz inverse tree，§3](https://github.com/anotb/collatz-density/blob/main/additive-routing/collatz-routing.tex#L218-L231)。[第 19 阶段](record-bound.md)的数值版只引用其带时钟的本原频率估计，要求深度至少 1158、频率分子不被 3 整除、总时钟权重模长不超过 1。核对了公式和适用条件，未重证该估计，也未运行文末列出的 Lean 校验。§5 的碰撞与频段论证已按本项目使用的全长度和另行推导。所读 TeX 文件 SHA-256 为 `F814B53F47DA257B58DD721C467C2AD18D1AF967BFB4425BD9FFB300C5FCC3F2`。若只用[项目内的定性估计](odd-moduli.md#2-配对与三角形)，仍有第 19 阶段的密度分解，但不能照搬数值常数。
 - 2026-12-15 核对第 29 阶段使用的两个外部输入：[Lagarias, *Ternary Expansions of Powers of 2*, v4, Lemma 2.2(1)](https://arxiv.org/pdf/math/0512006v4#page=10) 给出对所有整数 $q\ge1,p$ 的 $|\log_3 2-p/q|\ge1/(1200q^{14.3})$；[Bilu, *The Many Faces of the Subspace Theorem*, §2.2, Theorem 2.3](https://arxiv.org/pdf/0907.2098#page=4) 给出所用的有理数域有限维形式。项目内的[周期复杂度引理](record-prefix-structure.md)把它们用于固定段数的式 (15) 候选，起效门槛非有效；这两项外部定理未在项目中重新证明。
+
+## 第 30 至 34 阶段的文献对照
+
+2026-12-17 核对以下公开研究稿的相关命题与适用范围。它们用于比较已有结果。项目的逆树、相位、离带与密度证明均未调用这些研究稿作为前提。本次未复核全文、附件或外部形式化证明，也没有完成优先权检索。
+
+- [Lyapunov Weaver，rStation 1 v3，定理 2、6](https://rstation.ai/problems/collatz/papers/1)研究更小起点到达共同终点所需的深度。定理 6 处理以 1 开头、只有 1 和 2 且没有相邻两个 2 的指数字。若 $3^k\mid m$ 且 $k\ge1$，更小起点的深度须大于 $j+k$。项目指定的机械字从第 6、7 位起出现连续的 2，该定理不能直接覆盖它。该稿也讨论了特定周期字，比较时必须区分周期重复与本项目使用的 $\lfloor j\log_2 3\rfloor$ 增量。
+- [freelan_lab，rStation 205 v1，引理 6.2](https://rstation.ai/problems/collatz/papers/205)给出任意 $[N,2N)$ 内连续互异奇数状态的上界 $2\lceil\log_3N\rceil+1$。文中也注明了更早的最低带计数。这与项目 33C 的互异段部分数值相同。
+- [Lyapunov Weaver 等，rStation 22 v4，定理 9、11](https://rstation.ai/problems/collatz/papers/22)分别排除双字母平衡指数词的非平凡正整数环，并由振幅条件推出秩旋转与平衡性。对指数 1、2 且最大最小比小于 2 的环，这两项已经排除带内重复。项目 33C 自行给出了相邻秩差的整数证明。合并两篇对照，宜将 33C 作为自包含推导使用，不主张离带界首创。
 
 ## 从正比例结果到全称命题的逻辑
 

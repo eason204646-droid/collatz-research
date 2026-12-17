@@ -48,6 +48,13 @@ class HorizonTests(unittest.TestCase):
         self.assertEqual((first, horizon), (393220, 1074880))
         self.assertEqual(horizon // 64, 16795)
         self.assertLess(loss, first)
+        # For 33A both signs of the crossing time require the original
+        # width, a stricter check than the offset bound used in 34B.
+        maximum, _ = block_maximum(64)
+        margin = (1 << 18) - (horizon // 64) * maximum
+        self.assertGreater(margin, 0)
+        self.assertEqual(margin, Fraction(56659522257556418834467767237059,
+                                         4823171785980154710959722177536))
 
     def test_two_step_infinite_families(self):
         for t in list(range(100)) + [2**128, 2**128 + 1, 3**500]:
