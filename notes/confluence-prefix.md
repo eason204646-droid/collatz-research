@@ -156,7 +156,13 @@ $$
 
 同一无限类中的所有 $m_t$ 都满足高度前件：$3^j/2^{N_j}\in[1,2)$，且 $y_j(m)/m=3^j/2^{N_j}+c_j/(2^{N_j}m)$ 随 $m$ 增大不升；$m_0$ 的全部状态已严格低于 $4m_0$。因此**无限多个奇数起点**同时否定方阵 $1\le H,B\le30$ 的每一个参数对。这是三十步逆树证书自身给出的范围。
 
-逐层逆树搜索和正向重放可用以下命令重建：
+用[独立核验器](../tests/audit_confluence_witness.py)只读复算[逐层证书](../results/confluence_witnesses.json)中的逆树计数和末端轨道。
+
+```sh
+python -B -O tests/audit_confluence_witness.py
+```
+
+如需从头生成证书，可运行以下命令。它会覆盖存档。
 
 ```powershell
 python -O -m collatz.confluence_witness

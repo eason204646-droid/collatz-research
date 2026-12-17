@@ -47,7 +47,7 @@ $$
 
 完整输出见 [results/prefix_dp.txt](../results/prefix_dp.txt)。摘要如下。
 
-| 档 $k$ | 合格前缀数 | 最大首次负分前的非负长度 | 该极值见证 | $|S_k|$ |
+| 档 $k$ | 合格前缀数 | 最大首次负分前的非负长度 | 该极值见证 | $\lvert S_k\rvert$ |
 |---:|---:|---:|---:|---:|
 | 15 | 1386 | 153 | 60975 | 8 |
 | 16 | 2772 | 131 | 69535 | 0 |
@@ -90,14 +90,22 @@ $$
 
 ## 4. 重放与独立核验
 
-在 MSVC 开发者 PowerShell 中：
+在仓库根目录的 MSVC 开发者 PowerShell 中运行以下命令。
 
 ```powershell
+New-Item -ItemType Directory -Path build -Force | Out-Null
 cl.exe /nologo /O2 /EHsc /std:c++17 /W4 /utf-8 native\prefix_dp.cpp /Fo:build\prefix_dp.obj /Fe:build\prefix_dp.exe
 & .\build\prefix_dp.exe 40 10
 ```
 
-这里第二行中的路径应输入为 `./build/prefix_dp.exe 40 10` 或 PowerShell 等价写法 `& .\build\prefix_dp.exe 40 10`；上面保留命令含义以便在不同终端重放。
+也可在有 C++17 编译器的 Linux 环境运行。第一个参数 40 是不包含在内的档位上限，第二个参数 10 是线程数，可按机器配置调整。以下命令把输出与[存档](../results/prefix_dp.txt)逐行比较。
+
+```sh
+mkdir -p build
+c++ -std=c++17 -O3 -pthread native/prefix_dp.cpp -o build/prefix_dp
+./build/prefix_dp 40 10 > build/prefix_dp.txt
+diff -u results/prefix_dp.txt build/prefix_dp.txt
+```
 
 独立核验包括：
 
