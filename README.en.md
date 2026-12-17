@@ -6,7 +6,7 @@ Start with any positive integer. If it is even, divide it by 2. If it is odd, mu
 
 **This project has neither proved nor disproved the conjecture.** The repository contains research notes, certificates for finite computations, and independent verification programs from 34 stages of work. Our current question is whether the orbit of every odd integer greater than 1 eventually meets the orbit of some smaller positive odd integer. The arguments have yet to undergo external peer review or full formal verification.
 
-[Try an example](#try-an-example) · [Results](#results) · [Research handoff](#research-handoff) · [Verification](#verification) · [Contributing](CONTRIBUTING.en.md)
+[Try an example](#try-an-example) · [Results](#results) · [Earlier highlights](#earlier-research-highlights) · [Research handoff](#research-handoff) · [Verification](#verification) · [Contributing](CONTRIBUTING.en.md)
 
 The detailed research notes are in Chinese. The [Chinese research handoff](README.md#研究交接) is the primary record of ongoing work.
 
@@ -59,6 +59,52 @@ U(x)=\frac{3x+1}{2^{v_2(3x+1)}}.
 $$
 
 Here $v_2(a)$ counts the factors of 2 in a positive integer $a$. Before iterating $U$, remove all factors of 2 from the starting value. Both conventions preserve whether the original orbit reaches 1.
+
+## Earlier research highlights
+
+These results from the research notes constrain different kinds of potential counterexamples. Stages 5, 10, and 11 include replayable integer certificates. The general arguments and their assumptions still need independent review. See the [review after Stage 29](notes/review-29.md).
+
+### How much must a nontrivial cycle fluctuate?
+
+Suppose the shortest period of a nontrivial cycle contains $u$ odd values, with minimum $m$. [Stage 5](notes/returns.md) gives a direct restriction. If $u\le2^{20000}$, **more than one fifth** of those odd values must exceed $2m$. If also $u\ge2^{34}$, the fraction must exceed one quarter.
+
+[Stage 10](notes/narrow.md) and [Stage 11](notes/defects.md) track the cumulative number of divisions by 2. They compare that count with a line growing at the average rate over the whole cycle, using the starting point and rounding convention in the notes. For $2^{300}<u\le2^{40000}$, the count must lag by at least 2 at more than $u/700$ positions. Together the certificates exclude nontrivial cycles with **both $u\le2^{40000}$ and normalized height at most 1**. Cycles of the same length with larger deviations remain possible.
+
+### How many starting values are still at least half their original size?
+
+Take any interval of $N=2^k$ consecutive positive integers. The [fourth-moment estimate in Stage 7](notes/primitive.md) bounds the number whose value at combined step $k+\lfloor20k/61\rfloor$ is at least half the starting value by $O(N^{0.934571})$. The bound is uniform in the location of the interval. Its threshold of validity has not been computed.
+
+[Stage 8](notes/flux.md) considers the entire orbit. Among $1\le n\le X$, at most $O(XZ^{-\eta})$ starting values never enter $[1,Z]$, where $\eta=0.06542908\ldots$. Raising the threshold reduces the bound on the exceptional fraction. Setting $Z=1$ still leaves room for individual counterexamples.
+
+### How many successive descents can we track on the same orbit?
+
+[Stage 14](notes/clocked-entrance.md) retains the exact times at which one orbit first crosses two thresholds. [Stage 15](notes/blocks.md#2-多轮首达命题) extends the joint distribution estimate to any fixed number of rounds. Starting in $(X,2X]$, raise the previous scale to the power $4/5$ at each round. After $n$ rounds the estimate reaches $X^{(4/5)^n}$, tracking elapsed times, odd steps, and the final landing point. For fixed $n$, that last threshold still tends to infinity with $X$.
+
+### Why would density one rule out even a single counterexample here?
+
+Let $H_j$ sum the reciprocals of positive odd starting values that first reach 1 on odd step $j$. Let $d_1$ be the natural density among all positive integers of those that eventually reach 1. [Stage 17](notes/increments.md#6-首次到达-1-的独立表达) and [Stage 18](notes/atom-floor.md) give
+
+$$
+\lim_{j\to\infty} H_j=\frac{\ln(4/3)}{2}\,d_1.
+$$
+
+If any orbit avoids 1, remove all factors of 2 from its starting value and take one odd step. The resulting target is coprime to 6. Every starting value that reaches it must also avoid 1, and the [positive-density result for predecessors](notes/baseline.md#从正比例结果到全称命题的逻辑) gives them a positive share of all inputs. A lower bound of $\ln(4/3)/2$ on the left would therefore exclude both nontrivial cycles and escape. **That absolute lower bound is still missing.** This density concerns the original inputs, unlike the density of entry parameters in Stage 34.
+
+### How much can high states contribute?
+
+Take any segment of distinct positive odd states and sum the reciprocals of those at or above $2^K$. Let $R_K$ be the supremum of these sums over all such orbit segments. The [cutoff estimates from Stages 23–28](notes/discounted-cutoff.md#31-一个完全显式但较粗的尾界) give
+
+$$
+R_K\le\frac{5814}{31}\left(\frac{969}{1000}\right)^K.
+$$
+
+For example, $R_{512}<1.9\times10^{-5}$, whereas at $K=73$ the estimate gives only $R_{73}<19$. The [rational-arithmetic checker](collatz/verify_cutoff_tail.py) reproduces these bounds. Even with a small error from high states, the retained contribution from low states still needs a sufficiently strong lower bound.
+
+### Could a least counterexample keep repeating a simple parity pattern?
+
+[Stages 19 and 20](notes/prefix-finite.md) give a necessary test for a least counterexample in $[2^k,2^{k+1})$. In every prefix of its first $100(k-14)$ combined steps, at least $5/8$ of the inputs must be odd. Eight starting values passed the initial test in bin 15, and further checks ruled out all eight. None passed the initial test in bins 16 through 39.
+
+[Stage 29](notes/record-prefix-structure.md) constrains candidates in higher bins. Split a surviving parity sequence into a bounded number of periodic pieces, allowing an incomplete final repetition in each. For any fixed bound on the number of pieces, the sum of their period lengths must grow at least linearly with $k$. In particular, the number of parity changes must tend to infinity along any sequence of candidates whose bin indices tend to infinity. The argument gives no computable threshold and still allows complex nonperiodic prefixes.
 
 ## Research handoff
 
