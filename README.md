@@ -1,10 +1,10 @@
 # 冰雹猜想研究 · Collatz conjecture
 
+**简体中文** · [English](README.en.md)
+
 给定一个正整数，偶数除以 2，奇数乘 3 加 1。反复执行，是否总会到达 1？
 
 **本项目尚未证明或否证猜想。** 仓库收录了 34 个阶段的研究笔记、有限计算证书和独立核验程序。我们目前研究每个大于 1 的正奇数能否与某个更小的正奇数沿轨道相遇。项目推导未经外部审稿或完整形式化验证。
-
-*Research notes in Chinese on the Collatz conjecture, with reproducible finite checks in Python and C++. No proof or counterexample is claimed.*
 
 [复算一个例子](#复算一个例子) · [阶段结果](#阶段结果) · [研究交接](#研究交接) · [复核方法与记录](#复核方法与记录) · [参与复核](CONTRIBUTING.md)
 
