@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · **English** · [MIT License](LICENSE)
 
+[Browse the manuscripts](https://eason204646-droid.github.io/collatz-research/en.html) · [Read this overview with typeset equations](https://eason204646-droid.github.io/collatz-research/README.en.html)
+
 Start with any positive integer. If it is even, divide it by 2. If it is odd, multiply it by 3 and add 1. Does repeating this rule always lead to 1?
 
 **This project has neither proved nor disproved the conjecture.** The repository contains research notes, certificates for finite computations, and independent verification programs from 34 stages of work. Our current question is whether the orbit of every odd integer greater than 1 eventually meets the orbit of some smaller positive odd integer. The arguments have yet to undergo external peer review or full formal verification.

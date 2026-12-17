@@ -5,6 +5,8 @@ __pycache__/
 .local/
 scratch/
 build/
+/site/node_modules/
+/site/dist/
 *.pyc
 *.exe
 *.obj

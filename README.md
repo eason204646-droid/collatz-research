@@ -2,6 +2,8 @@
 
 **简体中文** · [English](README.en.md) · [MIT 许可证](LICENSE)
 
+[在线阅读研究手稿](https://eason204646-droid.github.io/collatz-research/) · [阅读排版后的研究概览](https://eason204646-droid.github.io/collatz-research/README.html)
+
 给定一个正整数，偶数除以 2，奇数乘 3 加 1。反复执行，是否总会到达 1？
 
 **本项目尚未证明或否证猜想。** 仓库收录了 34 个阶段的研究笔记、有限计算证书和独立核验程序。我们目前研究每个大于 1 的正奇数能否与某个更小的正奇数沿轨道相遇。项目推导未经外部审稿或完整形式化验证。
