@@ -1,6 +1,6 @@
 # Research on the Collatz conjecture
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [MIT License](LICENSE)
 
 Start with any positive integer. If it is even, divide it by 2. If it is odd, multiply it by 3 and add 1. Does repeating this rule always lead to 1?
 

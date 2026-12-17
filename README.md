@@ -1,6 +1,6 @@
 # 冰雹猜想研究 · Collatz conjecture
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [MIT 许可证](LICENSE)
 
 给定一个正整数，偶数除以 2，奇数乘 3 加 1。反复执行，是否总会到达 1？
 
