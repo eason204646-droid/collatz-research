@@ -1,0 +1,28 @@
+cff-version: "1.2.0"
+message: >-
+  如果使用了本项目的研究笔记、代码或计算证书，请引用下列 Zenodo 预印本。
+  If you use the research notes, code, or computational certificates in this
+  repository, please cite the Zenodo preprint below.
+title: "Research on the Collatz conjecture"
+type: software
+authors:
+  - family-names: Liu
+    given-names: Eason
+repository-code: "https://github.com/eason204646-droid/collatz-research"
+url: "https://eason204646-droid.github.io/collatz-research/"
+license: MIT
+preferred-citation:
+  type: generic
+  status: preprint
+  title: "Partial Results and Structural Investigations on the Collatz Conjecture: An AI-Driven Research Project"
+  authors:
+    - family-names: Liu
+      given-names: Eason
+  publisher:
+    name: Zenodo
+  date-published: "2026-12-19"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25401948"
+  url: "https://zenodo.org/records/25401948"
+  license: CC-BY-4.0
